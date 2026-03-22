@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Content Repurposer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 400px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        textarea,
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .success {
+            display: none;
+            margin-top: 15px;
+            color: green;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>AI Content Repurposer</h2>
+
+        <form id="form">
+            <input type="email" name="email" placeholder="Your email" required>
+
+
+            <textarea name="text" rows="5" placeholder="Enter your content..." required></textarea>
+
+            <button type="submit">Generate Content 🚀</button>
+
+
+        </form>
+
+        <div class="success" id="successMsg">
+            ✅ Content sent to your email!
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('form');
+        const successMsg = document.getElementById('successMsg');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+
+            await fetch("https://hook.us2.make.com/2gggll2jx21jsflxkzldmjoltkqd5hpt", {
+                method: "POST",
+                body: formData
+            });
+
+            successMsg.style.display = "block";
+            form.reset();
+        });
+    </script>
+
+</body>
+
+</html>
